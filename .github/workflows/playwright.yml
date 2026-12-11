@@ -1,0 +1,30 @@
+name: Playwright smoke test
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+jobs:
+  test:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Cai thu vien
+        run: npm install
+      - name: Cai trinh duyet
+        run: npx playwright install --with-deps
+      - name: Chay bo smoke
+        run: npx playwright test
+        env:
+          # Voi ung dung that: dat SAUCE_PASS trong GitHub Secrets (Settings > Secrets).
+          SAUCE_USER: standard_user
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

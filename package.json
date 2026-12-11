@@ -1,0 +1,16 @@
+{
+  "name": "smoke-swaglab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "COMP1307 - Buoi 10: bo smoke test Swag Labs bang Playwright (TypeScript)",
+  "scripts": {
+    "test": "playwright test",
+    "test:problem": "SAUCE_USER=problem_user playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
